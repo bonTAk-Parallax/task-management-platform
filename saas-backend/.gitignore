@@ -67,7 +67,3 @@ docker-compose.override.yml
 # OS
 .DS_Store
 Thumbs.db
-
-# Django migrations
-**/migrations/*.py
-!**/migrations/__init__.py
