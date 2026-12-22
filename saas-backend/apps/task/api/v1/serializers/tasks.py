@@ -1,5 +1,5 @@
 
-from datetime import timezone
+from django.utils import timezone
 from rest_framework import serializers
 from apps.core.commons.dynamic_serializers import TenantAwareModelSerializer
 from apps.task.models import Task
@@ -31,7 +31,7 @@ class TaskSerializer(TenantAwareModelSerializer):
         return user
 
     def validate_due_date(self, value):
-        if value and value < timezone.now().date():
+        if value and value < timezone.localdate():
             raise serializers.ValidationError("Due date cannot be in the past.")
         return value
 

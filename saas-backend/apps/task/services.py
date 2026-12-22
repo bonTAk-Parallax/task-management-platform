@@ -2,6 +2,7 @@
 from django.db import transaction
 from apps.core.commons.middlewares.request_id import get_request_id
 from apps.core.models.audit_log import AuditLog
+from apps.task.models import Task
 
 
 def create_task(*, user, project, title, description="", assigned_to=None, due_date=None, is_done=False):

@@ -47,7 +47,7 @@ class TaskViewSet(TenantAwareMixin, viewsets.ModelViewSet):
         return {**super().get_serializer_context(), 'request': self.request}
 
     def perform_create(self, serializer):
-            create_task(user=self.request.user, **serializer.validated_data)
+            serializer.instance = create_task(user=self.request.user, **serializer.validated_data)
 
     def perform_destroy(self, instance):
             delete_task(user=self.request.user, task=instance)  
